@@ -111,6 +111,29 @@ footer{text-align:center;color:var(--mu);font-size:13px;padding:30px 20px}
 #exit.on{display:grid}#exit .order{text-align:center}
 .x{background:none;border:0;color:var(--mu);margin-top:12px;cursor:pointer;font:inherit}
 @media(prefers-reduced-motion:reduce){.float,.aura,.mote,.fwa{animation:none}.rv{opacity:1;transform:none}#film{height:auto}}
+.btn{position:relative;overflow:hidden;transition:filter .2s}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(-120%);animation:sh 4s ease-in-out infinite;pointer-events:none}
+@keyframes sh{40%,100%{transform:translateX(120%)}}
+.bar .btn:first-of-type{animation:pulb 2.4s infinite}
+@keyframes pulb{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--r) 55%,transparent)}70%,100%{box-shadow:0 0 0 14px transparent}}
+.pbadge{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:18px;padding:14px 18px;border:1px solid var(--line);background:var(--card);border-radius:16px;width:fit-content;max-width:100%}
+.pbadge .pl{color:var(--mu);font-weight:700}.pbadge b{font-size:44px;color:var(--r);line-height:1;font-family:'El Messiri','Inter',sans-serif}.pbadge small{flex-basis:100%;color:var(--g);font-weight:700}
+.pcard{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin-top:20px}
+.pcard .pl{color:var(--mu);font-weight:700}.pbig{font-size:46px;font-weight:700;color:var(--r);line-height:1.1;font-family:'El Messiri','Inter',sans-serif}
+.bp{font-weight:700;font-size:20px;color:var(--r);display:flex;align-items:center;gap:5px;white-space:nowrap}
+.tot{display:flex;justify-content:space-between;align-items:center;font-weight:700;padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--r) 10%,transparent)}.tot b{color:var(--r);font-size:22px}
+.chip{cursor:pointer;color:var(--tx);font:700 14px inherit;transition:.25s}.chip:hover{border-color:var(--r)}.chip.on{background:var(--r);border-color:var(--r);color:#fff}
+.chipd{margin-top:12px;color:var(--mu);min-height:52px}
+.card{position:relative;overflow:hidden;transition:border-color .3s}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--r) 16%,transparent),transparent);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover::before{opacity:1}.card:hover .ico{animation:wig .6s}
+@keyframes wig{25%{transform:rotate(-12deg) scale(1.1)}60%{transform:rotate(8deg) scale(1.1)}}
+details[open] p{animation:fa .4s}@keyframes fa{from{opacity:0;transform:translateY(-6px)}}
+input:focus,select:focus{box-shadow:0 0 0 4px color-mix(in srgb,var(--r) 20%,transparent)}
+.dots{position:fixed;inset-inline-end:10px;top:50%;translate:0 -50%;display:flex;flex-direction:column;gap:12px;z-index:55}
+.dots a{width:9px;height:9px;border-radius:50%;background:var(--line);border:1px solid var(--mu);transition:.3s}.dots a.on{background:var(--r);border-color:var(--r);transform:scale(1.5)}
+@media(max-width:700px){.dots{display:none}}
+@media(prefers-reduced-motion:reduce){.btn::after,.bar .btn:first-of-type{animation:none}}
 </style>
 </head>
 <body>
@@ -131,7 +154,7 @@ footer{text-align:center;color:var(--mu);font-size:13px;padding:30px 20px}
 <symbol id="chk" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
 </defs></svg>
 
-<div id="progress"></div>
+<div id="progress"></div><nav class="dots" id="dots"></nav>
 <header id="hd">
   <b><svg class="i"><use href="#cam"/></svg>DashCam Pro</b>
   <div class="hr">
@@ -146,6 +169,7 @@ footer{text-align:center;color:var(--mu);font-size:13px;padding:30px 20px}
     <div class="eb" data-i="eb"></div>
     <h1><span data-i="h1a"></span> <em data-i="h1b"></em></h1>
     <p class="sub" style="margin-bottom:0" data-i="hsub"></p>
+    <div class="pbadge"><span class="pl" data-i="pl"></span><b><span class="cnt" data-to="499">499</span> <span data-i="mad"></span></b><small data-i="pnote"></small></div>
     <div class="cta-row"><a class="btn" href="#order"><svg class="i"><use href="#bag"/></svg><span data-i="ord"></span></a><a class="btn wa" data-wa href="#"><svg class="i f"><use href="#wa"/></svg><span data-i="wa"></span></a></div>
   </div>
   <div class="stage0" id="stage0">
@@ -182,7 +206,9 @@ footer{text-align:center;color:var(--mu);font-size:13px;padding:30px 20px}
   <div>
     <h2 class="rv" data-i="ph"></h2>
     <p class="sub rv" data-i="pp"></p>
-    <div class="chips rv"><span class="chip">Super HD 1296P</span><span class="chip">Dual Lens</span><span class="chip">170°</span><span class="chip">G-Sensor</span><span class="chip">Night Vision</span></div>
+    <div class="chips rv"><button class="chip" data-k="k1">Super HD 1296P</button><button class="chip" data-k="k2">Dual Lens</button><button class="chip" data-k="k3">170°</button><button class="chip" data-k="k4">G-Sensor</button><button class="chip" data-k="k5">Night Vision</button></div>
+    <p class="chipd" id="cd"></p>
+    <div class="pcard rv"><div><span class="pl" data-i="pl"></span><div class="pbig"><span class="cnt" data-to="499">499</span> <span data-i="mad"></span></div><small style="color:var(--g);font-weight:700" data-i="pnote"></small></div><a class="btn" href="#order"><svg class="i"><use href="#bag"/></svg><span data-i="ord"></span></a></div>
     <div class="cta-row"><a class="btn" href="#order"><svg class="i"><use href="#bag"/></svg><span data-i="ord"></span></a></div>
   </div>
 </section>
@@ -241,6 +267,7 @@ footer{text-align:center;color:var(--mu);font-size:13px;padding:30px 20px}
       <div><label for="c" data-i="lc"></label><input id="c" autocomplete="address-level2" data-ph="pc"></div>
       <div><label for="a" data-i="la"></label><input id="a" data-ph="pa"></div>
       <div><label for="q" data-i="lq"></label><select id="q"><option>1</option><option>2</option><option>3</option></select></div>
+      <div class="tot"><span data-i="tot"></span><b id="tv"></b></div>
       <div class="err" id="e"></div>
       <button class="btn" type="submit"><svg class="i"><use href="#bag"/></svg><span data-i="conf"></span></button>
       <a class="btn wa" data-wa href="#"><svg class="i f"><use href="#wa"/></svg><span data-i="owa"></span></a>
@@ -251,7 +278,7 @@ footer{text-align:center;color:var(--mu);font-size:13px;padding:30px 20px}
 <footer data-i="foot"></footer>
 
 <a class="fwa" data-wa href="#" aria-label="WhatsApp"><svg class="i f"><use href="#wa"/></svg></a>
-<div class="bar"><a class="btn" href="#order"><svg class="i"><use href="#bag"/></svg><span data-i="ord"></span></a><a class="btn wa" data-wa href="#"><svg class="i f"><use href="#wa"/></svg><span data-i="wa"></span></a></div>
+<div class="bar"><div class="bp"><span>499</span><span data-i="mad"></span></div><a class="btn" href="#order"><svg class="i"><use href="#bag"/></svg><span data-i="ord"></span></a><a class="btn wa" data-wa href="#" aria-label="WhatsApp" style="flex:0 0 52px;padding:12px 0"><svg class="i f"><use href="#wa"/></svg></a></div>
 <div id="exit"><div class="order"><h2 data-i="xh"></h2><p class="sub" style="margin:8px auto 18px" data-i="xp"></p><a class="btn" href="#order" id="exgo"><svg class="i"><use href="#bag"/></svg><span data-i="xgo"></span></a><br><button class="x" id="exx" data-i="xno"></button></div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -259,10 +286,10 @@ footer{text-align:center;color:var(--mu);font-size:13px;padding:30px 20px}
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script>
 /* ===== CONFIG ===== */
-var CFG={WA:"212600000000",PRICE:"",OLD:"",REVIEWS:[] /* [{n:"Youssef - Agadir",t:"..."}] : real customers only */};
+var CFG={WA:"212600000000",PRICE:"499",OLD:"",REVIEWS:[] /* [{n:"Youssef - Agadir",t:"..."}] : real customers only */};
 /* ===== TEXTS ===== */
 var D={ar:{
-title:"داش كام برو · حمي راسك فالطريق",nav:"طلب دابا",ord:"اطلب دابا",wa:"واتساب",wa2:"هضر معانا فواتساب",scroll:"سكرول",
+title:"داش كام برو · حمي راسك فالطريق",pl:"الثمن",pnote:"دفعة وحدة · الدفع عند الاستلام",tot:"المجموع",mtot:"المجموع",k1p:"تصوير بدقة Super HD 1296P.",nav:"طلب دابا",ord:"اطلب دابا",wa:"واتساب",wa2:"هضر معانا فواتساب",scroll:"سكرول",
 eb:"كاميرا جوج عدسات · Super HD 1296P",h1a:"الطريق ما كتسناش.",h1b:"خاصك شاهد كيشوف كلشي",hsub:"سكرول لتحت وعيش شنو كتشوف الداش كام: حادثة، ليل، وقوف، وتسجيل ما كيوقفش.",
 t1:"الدفع عند الاستلام",t2:"التوصيل لجميع المدن",t3:"تأكيد الطلب بالتيليفون",t4:"دعم على واتساب",
 c1h:"كتسوق... وكلشي عادي",c1p:"الكاميرا كتسجل الطريق وداخل الطوموبيل، بلا ما تحس بيها.",
@@ -270,7 +297,7 @@ c2h:"شي واحد دخل ليك فجأة!",c2p:"الـ G-Sensor حس بالصد
 c3h:"طوموبيلك واقفة؟",c3p:"كشف الحركة كيبدا التسجيل بوحدو منين شي حد يقرب منها.",
 c4h:"الليل؟ ما كاين مشكل",c4p:"رؤية ليلية كتبين ليك كلشي واضح حتى فالضلمة.",
 c5h:"الذاكرة عامرة؟",c5p:"التسجيل بالتدوير كيمسح القديم أوتوماتيك وكيكمل.",
-c6h:"هادي هي الحماية. دابا نوبتك.",c6p:"الدفع عند الاستلام، وكنأكدو معاك بالتيليفون.",
+c6h:"هادي هي الحماية. دابا نوبتك.",c6p:"499 درهم فقط، والدفع عند الاستلام.",
 ph:"هادا هو الجهاز",pp:"داش كام صغيرة بجوج عدسات: وحدة للطريق ووحدة لداخل الطوموبيل.",
 fh:"علاش هي الاختيار الصحيح؟",
 f1h:"جوج عدسات",f1p:"قدام + داخل الطوموبيل فجهاز واحد.",f2h:"رؤية ليلية",f2p:"تصوير واضح حتى فالضلمة.",f3h:"زاوية 170°",f3p:"تغطية واسعة للطريق.",
@@ -286,7 +313,7 @@ mad:"درهم",mn:"طلب جديد",mp:"المنتج",mq:"الكمية",mnm:"ا�
 foot:"© DashCam Pro · الدفع عند الاستلام · التوصيل لجميع مدن المغرب",
 xh:"ستاني! ما تمشيش دابا",xp:"دير الطلب ديالك دابا، ونأكدوه معاك بالتيليفون قبل التوصيل.",xgo:"كمّل الطلب",xno:"لا، شكرا"},
 fr:{
-title:"DashCam Pro · Protégez-vous sur la route",nav:"Commander",ord:"Commander maintenant",wa:"WhatsApp",wa2:"Discuter sur WhatsApp",scroll:"Défiler",
+title:"DashCam Pro · Protégez-vous sur la route",pl:"Prix",pnote:"Paiement unique · à la livraison",tot:"Total",mtot:"Total",k1p:"Enregistrement en Super HD 1296P.",nav:"Commander",ord:"Commander maintenant",wa:"WhatsApp",wa2:"Discuter sur WhatsApp",scroll:"Défiler",
 eb:"Double caméra · Super HD 1296P",h1a:"La route est imprévisible.",h1b:"Ayez un témoin qui voit tout",hsub:"Faites défiler et vivez ce que voit la dashcam : accident, nuit, stationnement et enregistrement continu.",
 t1:"Paiement à la livraison",t2:"Livraison dans toutes les villes",t3:"Confirmation par téléphone",t4:"Support WhatsApp",
 c1h:"Vous roulez, tout va bien",c1p:"La caméra enregistre la route et l'habitacle, sans que vous y pensiez.",
@@ -294,7 +321,7 @@ c2h:"Quelqu'un vous coupe la route !",c2p:"Le G-Sensor détecte le choc et verro
 c3h:"Voiture à l'arrêt ?",c3p:"La détection de mouvement lance l'enregistrement dès que quelqu'un s'approche.",
 c4h:"La nuit ? Aucun souci",c4p:"La vision nocturne garde l'image claire, même dans le noir.",
 c5h:"Mémoire pleine ?",c5p:"L'enregistrement en boucle efface l'ancien automatiquement et continue.",
-c6h:"Voilà la protection. À vous de jouer.",c6p:"Paiement à la livraison, confirmation par téléphone.",
+c6h:"Voilà la protection. À vous de jouer.",c6p:"499 MAD seulement, paiement à la livraison.",
 ph:"Voici l'appareil",pp:"Une petite dashcam à double objectif : une caméra pour la route, une pour l'habitacle.",
 fh:"Pourquoi c'est le bon choix",
 f1h:"Double objectif",f1p:"Avant + habitacle dans un seul appareil.",f2h:"Vision nocturne",f2p:"Image nette même dans l'obscurité.",f3h:"Angle de 170°",f3p:"Large couverture de la route.",
@@ -323,7 +350,7 @@ function setLang(l){
   if(CFG.PRICE){var pe=$("#price");pe.hidden=false;pe.innerHTML=(CFG.OLD?"<s>"+CFG.OLD+" "+d.mad+"</s>":"")+CFG.PRICE+" "+d.mad}
   if(CFG.REVIEWS.length){$("#rev").hidden=false;$("#revg").innerHTML=CFG.REVIEWS.map(function(r){return '<div class="card"><p>'+r.t.replace(/[<>&]/g,"")+'</p><h3>'+r.n.replace(/[<>&]/g,"")+'</h3></div>'}).join("")}
   try{localStorage.setItem("lang",l)}catch(e){}
-  if(window.size)size();
+  if(window.size)size();if(window.tot){tot();chipUpd()}
 }
 function setTheme(t){R.dataset.theme=t;$("#th use").setAttribute("href",t=="dark"?"#sun":"#moon");try{localStorage.setItem("theme",t)}catch(e){}}
 $("#lg").onclick=function(){setLang(L=="ar"?"fr":"ar")};
@@ -396,6 +423,12 @@ addEventListener("resize",size);size();
 
 
 
+/* ===== interactions ===== */
+var chipK={k1:"k1p",k2:"f1p",k3:"f3p",k4:"f4p",k5:"f2p"},chipA="k1";
+function chipUpd(){$("#cd").textContent=D[L][chipK[chipA]];all(".chip").forEach(function(c){c.classList.toggle("on",c.dataset.k==chipA)})}
+all(".chip").forEach(function(c){c.onclick=function(){chipA=c.dataset.k;chipUpd()}});
+function tot(){$("#tv").textContent=(CFG.PRICE*$("#q").value)+" "+D[L].mad}
+$("#q").addEventListener("change",function(){tot();if(window.gsap)gsap.fromTo("#tv",{scale:1.35},{scale:1,duration:.45,ease:"back.out(3)"})});
 /* ===== moteur: Lenis + GSAP (un seul ticker) ===== */
 var sl="ar",st="dark";try{sl=localStorage.getItem("lang")||"ar";st=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme:light)").matches?"light":"dark")}catch(e){}
 setTheme(st);setLang(sl);
@@ -409,6 +442,14 @@ if(hasG&&!reduce){
   var hd=$("#hd");ScrollTrigger.create({start:0,end:"max",onUpdate:function(s){$("#progress").style.transform="scaleX("+s.progress+")";if(s.scroll()>140)hd.classList.toggle("hidden",s.direction===1);else hd.classList.remove("hidden")}});
   $("#stage0").addEventListener("pointermove",function(e){var r=this.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;gsap.to("#tilt",{rotateY:x*14,rotateX:-y*14,duration:.6})});
   $("#stage0").addEventListener("pointerleave",function(){gsap.to("#tilt",{rotateX:0,rotateY:0,duration:.8})});
+  var secs=["hero","film","prod","feat","guar","how","faq","order"],dn=$("#dots");
+  secs.forEach(function(id){var a=document.createElement("a");a.href="#"+id;a.setAttribute("aria-label",id);dn.appendChild(a);ScrollTrigger.create({trigger:"#"+id,start:"top 50%",end:"bottom 50%",onToggle:function(s){a.classList.toggle("on",s.isActive)}})});
+  all(".cnt").forEach(function(e){var o={v:0};e.textContent="0";ScrollTrigger.create({trigger:e,start:"top 94%",once:true,onEnter:function(){gsap.to(o,{v:+e.dataset.to,duration:1.6,ease:"power2.out",onUpdate:function(){e.textContent=Math.round(o.v)}})}})});
+  gsap.to(".pimg",{yPercent:-6,ease:"none",scrollTrigger:{trigger:"#prod",scrub:true}});
+  gsap.from(".chip",{scale:.6,opacity:0,stagger:.08,duration:.6,ease:"back.out(2)",scrollTrigger:{trigger:".chips",start:"top 90%"}});
+  all("section h2").forEach(function(h){gsap.from(h,{clipPath:"inset(0 0 100% 0)",y:20,duration:1,ease:"power3.out",scrollTrigger:{trigger:h,start:"top 90%"}})});
+  all(".btn").forEach(function(b){b.addEventListener("pointermove",function(e){var r=b.getBoundingClientRect();gsap.to(b,{x:(e.clientX-r.left-r.width/2)*.18,y:(e.clientY-r.top-r.height/2)*.25,duration:.3})});b.addEventListener("pointerleave",function(){gsap.to(b,{x:0,y:0,duration:.5,ease:"elastic.out(1,.5)"})})});
+  all(".card").forEach(function(c){c.addEventListener("pointermove",function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.setProperty("--mx",(x+.5)*100+"%");c.style.setProperty("--my",(y+.5)*100+"%");gsap.to(c,{rotateY:x*8,rotateX:-y*8,transformPerspective:700,duration:.4})});c.addEventListener("pointerleave",function(){gsap.to(c,{rotateX:0,rotateY:0,duration:.6})})});
   all('a[href^="#"]').forEach(function(a){a.addEventListener("click",function(e){var t=$(a.getAttribute("href"));if(t){e.preventDefault();lenis.scrollTo(t,{offset:-60})}})});
 }else{
   all(".rv").forEach(function(e){e.style.opacity=1;e.style.transform="none"});
@@ -422,7 +463,7 @@ $("#f").addEventListener("submit",function(e){
   if(!/^(0|\+?212)[5-7]\d{8}$/.test(p)){er.textContent=d.e2;return}
   if(c.length<2){er.textContent=d.e3;return}
   er.textContent="";
-  var m=[d.mn,d.mp+": "+d.prod,d.mq+": "+$("#q").value,d.mnm+": "+n,d.mt+": "+p,d.mc+": "+c,d.ma+": "+($("#a").value.trim()||"-"),d.mpay].join("\n");
+  var m=[d.mn,d.mp+": "+d.prod,d.mq+": "+$("#q").value,d.mnm+": "+n,d.mt+": "+p,d.mc+": "+c,d.ma+": "+($("#a").value.trim()||"-"),d.mtot+": "+(CFG.PRICE*$("#q").value)+" "+d.mad,d.mpay].join("\n");
   window.open(waLink(m),"_blank");
   $("#f").innerHTML='<h3 style="text-align:center;font-size:22px">'+d.thx+'</h3>';
 });
